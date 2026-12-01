@@ -6,6 +6,7 @@ router.route('/reg')
     res.render('register');
 })
 .post(async(req, res) => {
+    console.log(req.body);
 const { userid, email, password } = req.body;
 if (!userid || !email || !password) {
     return res.status(400).send('필수 값이 입력되지 않았습니다.');
