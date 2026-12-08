@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>글 수정</title>
+</head>
+<body>
+    <h1> 글 삭제 </h1>
+    <% if(error) { %>
+        <p>글 삭제 오류입니다.</p>
+        <button onclick="history.go(-1)">이전으로</button>
+    <% } else { %>
+        <p>글이 정상적으로 삭제되었습니다.</p>
+        <button onclick="location.href='/board/list'">글 목록</button>
+    <% } %>
+</body>
+</html>

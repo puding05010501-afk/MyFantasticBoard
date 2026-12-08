@@ -18,9 +18,9 @@
         <% for(let i = 0; i < rows.length; i++) {
             let row = rows[i]; %>
         <tr>
-            <td><%= row.id %></td>
+            <td><%= row.idx %></td>
             <td><%= row.userid %></td>
-            <td><%= row.title %></td>
+            <td><a href="/board/view/<%= row.idx %>"><%= row.title %></a></td>
             <td><%= row.reg_date %></td>
             <td><%= row.hit %></td>
         </tr>
@@ -41,6 +41,7 @@
                     <% if(next < totalPage) { %>
                         <a href="/board/list/<%= next %>">[다음]</a>
                     <% } %>
+                </td>
             </tr>
         </table>
 </body>
