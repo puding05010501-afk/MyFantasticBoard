@@ -6,7 +6,8 @@ const dbConfig = {
     user: process.env.DBUSER,
     password: process.env.DBPASSWORD,
     database: process.env.DATABASE,
-    connectionlimit: 5
+    connectionlimit: 5,
+    dateStrings: true
 };
 
 const connPool = mysql.createPool(dbConfig);

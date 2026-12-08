@@ -22,4 +22,36 @@ router.route('/write')
     }
 });
 
+router.route('/list/{*page}')
+.get(async(req, res) => {
+    let page = req.params.page || 0;
+    let dbConn = require('../db/dbConnect');
+    let totalCount = 0;
+    let pageCount = 5;
+    let totalPage = 0;
+    let offset = 0;
+    try{
+        let sql = `select count(*) as cnt from board`;
+        let [result] = await dbConn.query(sql);
+        totalCount = result[0].cnt;
+        totalPage = Math.ceil(totalCount / pageCount);
+        if (page < 0) page = 0;
+        if (page >= totalPage) page = totalPage - 1;
+        offset = page * pageCount;
+    }
+    catch(err){
+        console.error('전체 글 개수 조회 오류:', err);
+        return res.status(400).send('전체 글 개수 조회 오류입니다.');
+    }
+
+    try{
+        let sql = `select * from board order by idx desc limit ${offset}, ${pageCount}`;
+        let [rows] = await dbConn.query(sql);
+        return res.render('list', { rows: rows , page: page, totalPage: totalPage }); 
+    } catch(err){
+        console.error('게시글 목록 조회 오류:', err);
+        return res.status(400).send('게시글 목록 조회 오류입니다.');
+    }
+});
+
 module.exports = router;
