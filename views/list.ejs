@@ -4,6 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>게시판</title>
+    <link rel="stylesheet" href="/style.css">
 </head>
 <body>
     <h1> 게시판 </h1>
@@ -15,7 +16,7 @@
     <% if(keyword) { %>
         <p>'<%= keyword %>' 검색 결과 <%= totalCount %>건 <a href="/board/list">[전체 목록]</a></p>
     <% } %>
-    <table>
+    <table class="list">
         <tr>
             <th>번호</th>
             <th>작성자</th>
