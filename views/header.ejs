@@ -1,0 +1,12 @@
+<header>
+    <a href="/" class="logo">MyFantasticBoard</a>
+    <nav>
+        <% if(loginId) { %>
+            <span><%= loginName %>님</span>
+            <a href="/users/logout">로그아웃</a>
+        <% } else { %>
+            <a href="/users/login">로그인</a>
+            <a href="/users/reg">회원가입</a>
+        <% } %>
+    </nav>
+</header>

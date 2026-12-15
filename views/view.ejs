@@ -1,46 +1,32 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="ko">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>글보기</title>
+    <link rel="stylesheet" href="/style.css">
 </head>
 <body>
-    <h1>글보기</h1>
-        <table>
-            <tr>
-                <td>제목:</td>
-                <td><%= row.title %></td>
-            </tr>
-            <tr>
-                <td>작성자:</td>
-                <td><%= row.userid %></td>
-            </tr>
-            <tr>
-                <td>작성일</td>
-                <td><%= row.reg_date %></td>
-            </tr>
-            <tr>
-                <td>조회수</td>
-                <td><%= row.hit %></td>
-            </tr>
-            <tr>
-                <td>내용</td>
-                <td><%- row.content %></td>
-            </tr>
-        </table>
-        <table>
-            <tr>
-                <td width="33%">
-                    <a href="/board/list/0">[목록]</a>
-                </td>
-                <td width="33%">
-                    <a href="/board/edit/<%= row.idx %>">[수정]</a>
-                </td>
-                <td width="33%">
-                    <a href="/board/delete/<%= row.idx %>" onclick="return confirm('정말 삭제할까요?')">[삭제]</a>
-                </td>
-            </tr>
-        </table>
+    <%- include('header') %>
+    <div class="container">
+        <h1><%= row.title %></h1>
+        <p class="info">
+            <span>작성자 <%= row.userid %></span>
+            <span>작성일 <%= row.reg_date %></span>
+            <span>조회수 <%= row.hit %></span>
+        </p>
+        <div class="content"><%= row.content %></div>
+        <form action="<%= makeUrl('/board/vote/' + row.idx, page, keyword) %>" method="post" class="vote">
+            <button type="submit" name="vote" value="1" class="btn <%= myVote == 1 ? 'good-on' : '' %>">추천 <%= good %></button>
+            <button type="submit" name="vote" value="-1" class="btn <%= myVote == -1 ? 'bad-on' : '' %>">비추천 <%= bad %></button>
+        </form>
+        <div class="buttons">
+            <a href="<%= makeListUrl(page, keyword) %>" class="btn">목록</a>
+            <% if(row.userid == loginId) { %>
+                <a href="<%= makeUrl('/board/edit/' + row.idx, page, keyword) %>" class="btn">수정</a>
+                <a href="<%= makeUrl('/board/del/' + row.idx, page, keyword) %>" class="btn danger">삭제</a>
+            <% } %>
+        </div>
+    </div>
 </body>
 </html>

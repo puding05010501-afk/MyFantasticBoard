@@ -1,17 +1,20 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="ko">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>글 삭제</title>
+    <title>글삭제</title>
+    <link rel="stylesheet" href="/style.css">
 </head>
 <body>
-    <h1> 글 삭제</h1>
-    <form name="del" action="" method="post">
-        <p>정말 삭제하시겠습니까?</p>
-        <button onclick="history.go(-1)">취소</button>
-        <input type="submit" value="삭제">
-    </form>
-    
+    <%- include('header') %>
+    <div class="box">
+        <h1>글삭제</h1>
+        <p>'<%= title %>' 글을 삭제하시겠습니까?</p>
+        <form name="del" action="" method="post" class="buttons">
+            <button type="button" class="btn" onclick="history.go(-1)">취소</button>
+            <input type="submit" value="삭제" class="btn danger">
+        </form>
+    </div>
 </body>
 </html>
