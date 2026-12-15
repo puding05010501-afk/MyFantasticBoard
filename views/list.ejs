@@ -1,66 +1,66 @@
 <!DOCTYPE html>
-<html lang="ko">
+<html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>게시판</title>
-    <link rel="stylesheet" href="/style.css">
 </head>
 <body>
-    <%- include('header') %>
-    <div class="container">
-        <div class="top">
-            <h1>게시판</h1>
-            <form action="/board/list" method="get" class="search">
-                <input type="text" name="keyword" value="<%= keyword %>" placeholder="제목 검색">
-                <input type="submit" value="검색" class="btn">
-            </form>
-        </div>
-        <% if(keyword) { %>
-            <p class="result">'<%= keyword %>' 검색 결과 <%= totalCount %>건 <a href="/board/list">전체 목록</a></p>
+    <h1> 게시판 </h1>
+    <p><%= loginName %>님 <a href="/users/logout">[로그아웃]</a></p>
+    <form action="/board/list" method="get">
+        <input type="text" name="keyword" value="<%= keyword %>" placeholder="제목 검색">
+        <input type="submit" value="검색">
+    </form>
+    <% if(keyword) { %>
+        <p>'<%= keyword %>' 검색 결과 <%= totalCount %>건 <a href="/board/list">[전체 목록]</a></p>
+    <% } %>
+    <table>
+        <tr>
+            <th>번호</th>
+            <th>작성자</th>
+            <th>제목</th>
+            <th>작성일</th>
+            <th>조회</th>
+            <th>추천</th>
+            <th>비추천</th>
+        </tr>
+        <% for(let i = 0; i < rows.length; i++) {
+            let row = rows[i]; %>
+        <tr>
+            <td><%= row.idx %></td>
+            <td><%= row.userid %></td>
+            <td><a href="<%= makeUrl('/board/view/' + row.idx, page, keyword) %>"><%= row.title %></a></td>
+            <td><%= row.reg_date %></td>
+            <td><%= row.hit %></td>
+            <td><%= row.good %></td>
+            <td><%= row.bad %></td>
+        </tr>
         <% } %>
-        <table class="list">
+        <% if(rows.length == 0) { %>
+        <tr>
+            <td colspan="7">게시글이 없습니다.</td>
+        </tr>
+        <% } %>
+    </table>
+        <%
+            let prev = Number(page) -1;
+            let next = Number(page) +1;
+        %>
+        <table>
             <tr>
-                <th class="num">번호</th>
-                <th>제목</th>
-                <th class="writer">작성자</th>
-                <th class="date">작성일</th>
-                <th class="num">조회</th>
-                <th class="num">추천</th>
-                <th class="num">비추천</th>
+                <td width="33%"> 
+                    <% if(prev >= 0) { %>
+                        <a href="<%= makeListUrl(prev, keyword) %>">[이전]</a>
+                    <% } %>
+                </td>
+                <td width="33%"> 
+                    <% if(next < totalPage) { %>
+                        <a href="<%= makeListUrl(next, keyword) %>">[다음]</a>
+                    <% } %>
+                </td>
             </tr>
-            <% if(rows.length == 0) { %>
-            <tr>
-                <td colspan="7" class="empty">게시글이 없습니다.</td>
-            </tr>
-            <% } %>
-            <% for(let i = 0; i < rows.length; i++) {
-                let row = rows[i]; %>
-            <tr>
-                <td class="num"><%= row.idx %></td>
-                <td class="title"><a href="<%= makeUrl('/board/view/' + row.idx, page, keyword) %>"><%= row.title %></a></td>
-                <td class="writer"><%= row.userid %></td>
-                <td class="date"><%= row.reg_date %></td>
-                <td class="num"><%= row.hit %></td>
-                <td class="num good"><%= row.good %></td>
-                <td class="num bad"><%= row.bad %></td>
-            </tr>
-            <% } %>
         </table>
-        <div class="bottom">
-            <div class="paging">
-                <% if(page > 0) { %>
-                    <a href="<%= makeListUrl(page - 1, keyword) %>">이전</a>
-                <% } %>
-                <% if(totalPage > 0) { %>
-                    <span><%= page + 1 %> / <%= totalPage %></span>
-                <% } %>
-                <% if(page + 1 < totalPage) { %>
-                    <a href="<%= makeListUrl(page + 1, keyword) %>">다음</a>
-                <% } %>
-            </div>
-            <a href="/board/write" class="btn main">글쓰기</a>
-        </div>
-    </div>
+        <p><a href="/board/write">[글쓰기]</a></p>
 </body>
 </html>

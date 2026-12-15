@@ -1,17 +1,13 @@
 <!DOCTYPE html>
-<html lang="ko">
+<html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>로그인</title>
-    <link rel="stylesheet" href="/style.css">
 </head>
 <body>
-    <%- include('header') %>
-    <div class="box">
-        <h1>로그인</h1>
-        <p class="error"><%= msg %></p>
-        <button class="btn" onclick="history.go(-1)">이전으로</button>
-    </div>
+    <h1>로그인</h1>
+    <p><%= msg %></p>
+    <button onclick="history.go(-1)">이전으로</button>
 </body>
 </html>
